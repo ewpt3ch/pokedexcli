@@ -30,7 +30,8 @@ func TestCleanInput(t *testing.T) {
 		// if they don't match, test failed
 		// use t.Errorf to print
 		if len(actual) != len(c.expected) {
-			t.Fatalf("case: %s expected %d words, got %d words", c.input, len(c.expected), len(actual))
+			t.Errorf("case: %s expected %d words, got %d words", c.input, len(c.expected), len(actual))
+			continue
 		}
 		// for each word in actual check if it matches
 		// corresponding word in expected
