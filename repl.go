@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"bufio"
 	"os"
+
+	"github.com/ewpt3ch/pokedexcli/internal/pokeapi"
 )
 
 func cleanInput(text string) []string {
@@ -20,8 +22,9 @@ type cliCommand struct {
 }
 
 type config struct {
-	Next string
-	Prev string
+	pokeapiClient pokeapi.Client
+	Next *string
+	Prev *string
 }
 
 func getCommands() map[string]cliCommand {
@@ -49,12 +52,7 @@ func getCommands() map[string]cliCommand {
 	}
 }
 
-func repl_start() {
-	cfg := &config {
-		Next: "https://pokeapi.co/api/v2/location-area/",
-		Prev: "",
-	}
-
+func repl_start(cfg *config) {
 	reader := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Print("Pokedex > ")
@@ -69,7 +67,10 @@ func repl_start() {
 
 		command, exists := getCommands()[commandName]
 		if exists {
-			command.callback(cfg)
+			err := command.callback(cfg)
+			if err != nil {
+				fmt.Println(err)
+			}
 			continue
 		} else {
 			fmt.Println("Unknown command")
