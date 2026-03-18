@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-//ListLocations
+// ListLocations
 func (c *Client) ListLocations(pageURL *string) (LocationAreaResp, error) {
 	url := baseURL + "/location-area"
 	if pageURL != nil {
@@ -39,11 +39,11 @@ func (c *Client) ListLocations(pageURL *string) (LocationAreaResp, error) {
 		return LocationAreaResp{}, err
 	}
 
-	var apiResults LocationAreaResp
-	if err := json.Unmarshal(jsonData, &apiResults); err != nil {
+	var locationResp LocationAreaResp
+	if err := json.Unmarshal(jsonData, &locationResp); err != nil {
 		return LocationAreaResp{}, err
 	}
 
 	c.cache.Add(url, jsonData)
-	return apiResults, nil
+	return locationResp, nil
 }

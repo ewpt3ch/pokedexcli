@@ -1,10 +1,10 @@
 package main
 
 import (
-	"strings"
-	"fmt"
 	"bufio"
+	"fmt"
 	"os"
+	"strings"
 
 	"github.com/ewpt3ch/pokedexcli/internal/pokeapi"
 )
@@ -16,38 +16,43 @@ func cleanInput(text string) []string {
 }
 
 type cliCommand struct {
-	name				string
-	description	string
-	callback		func(*config) error
+	name        string
+	description string
+	callback    func(*config, string) error
 }
 
 type config struct {
 	pokeapiClient pokeapi.Client
-	Next *string
-	Prev *string
+	Next          *string
+	Prev          *string
 }
 
 func getCommands() map[string]cliCommand {
-	return map[string]cliCommand {
+	return map[string]cliCommand{
 		"exit": {
-			name:					"exit",
-			description:	"Exit the Pokedex",
-			callback: commandExit,
+			name:        "exit",
+			description: "Exit the Pokedex",
+			callback:    commandExit,
 		},
 		"help": {
-			name:					"help",
-			description:	"Displays a help message",
-			callback: commandHelp,
+			name:        "help",
+			description: "Displays a help message",
+			callback:    commandHelp,
 		},
 		"map": {
-			name:					"map",
-			description:	"Displays the names of 20 location areas in Pokemon,\nSubsequent calls display the next 20",
-			callback: commandMap,
+			name:        "map",
+			description: "Displays the names of 20 location areas in Pokemon,\nSubsequent calls display the next 20",
+			callback:    commandMap,
 		},
 		"mapb": {
-			name:					"mapb",
-			description:	"Displays the prev 20 location areas",
-			callback: commandMapb,
+			name:        "mapb",
+			description: "Displays the prev 20 location areas",
+			callback:    commandMapb,
+		},
+		"explore": {
+			name:        "explore",
+			description: "Displays pokemon found in a location",
+			callback:    commandExplore,
 		},
 	}
 }
@@ -62,12 +67,17 @@ func repl_start(cfg *config) {
 		if len(words) == 0 {
 			continue
 		}
-		
+
 		commandName := words[0]
+
+		arg := ""
+		if len(words) > 1 {
+			arg = words[1]
+		}
 
 		command, exists := getCommands()[commandName]
 		if exists {
-			err := command.callback(cfg)
+			err := command.callback(cfg, arg)
 			if err != nil {
 				fmt.Println(err)
 			}
