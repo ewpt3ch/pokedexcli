@@ -54,6 +54,11 @@ func getCommands() map[string]cliCommand {
 			description: "Displays pokemon found in a location",
 			callback:    commandExplore,
 		},
+		"catch": {
+			name:        "catch",
+			description: "Attempts to catch a pokemon, adds to Pokedex if successful",
+			callback:    commandCatch,
+		},
 	}
 }
 
