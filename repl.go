@@ -25,6 +25,7 @@ type config struct {
 	pokeapiClient pokeapi.Client
 	Next          *string
 	Prev          *string
+	Pokedex       map[string]pokeapi.Pokemon
 }
 
 func getCommands() map[string]cliCommand {
@@ -58,6 +59,11 @@ func getCommands() map[string]cliCommand {
 			name:        "catch",
 			description: "Attempts to catch a pokemon, adds to Pokedex if successful",
 			callback:    commandCatch,
+		},
+		"inspect": {
+			name:        "inspect",
+			description: "Prints the name, height, weight, stats, and type(s) of the Pokemon",
+			calback:     commandInspect,
 		},
 	}
 }
