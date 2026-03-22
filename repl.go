@@ -65,6 +65,11 @@ func getCommands() map[string]cliCommand {
 			description: "Prints the name, height, weight, stats, and type(s) of a Pokemon you have caught",
 			callback:    commandInspect,
 		},
+		"pokedex": {
+			name:        "pokedex",
+			description: "Prints the names of pokemon you have caught.",
+			callback:    commandPokedex,
+		},
 	}
 }
 
