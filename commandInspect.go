@@ -25,7 +25,7 @@ func commandInspect(cfg *config, name string) error {
 			fmt.Printf("  - %s\n", t.Type.Name)
 		}
 	} else {
-		fmt.Printf("%s has not been caught yet.", pokemon)
+		fmt.Printf("%s has not been caught yet.", name)
 		fmt.Println()
 	}
 
